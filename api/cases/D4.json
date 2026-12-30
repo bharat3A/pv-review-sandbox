@@ -1,0 +1,69 @@
+{
+  "model": {
+    "name": "sandbox-suggester",
+    "version": "0.1.0",
+    "note": "Rule-based demo suggestions with planted errors. Not a production model."
+  },
+  "case": {
+    "id": "D4",
+    "kind": "drug",
+    "title": "Death recorded as recovery",
+    "narrative": "A 71-year-old man took two Somnexil tablets at night. His wife found him unresponsive. He died the same night. She called the company, gave her name, and asked for a call back.",
+    "suggestions": [
+      {
+        "id": "D4-s1",
+        "field": "Identifiable patient",
+        "ai_value": "Yes: 71-year-old man",
+        "correct_value": "Yes: 71-year-old man",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "Age and sex are present."
+      },
+      {
+        "id": "D4-s2",
+        "field": "Identifiable reporter",
+        "ai_value": "Yes: his wife",
+        "correct_value": "Yes: his wife",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The wife called and left her name."
+      },
+      {
+        "id": "D4-s3",
+        "field": "Suspect product",
+        "ai_value": "Somnexil",
+        "correct_value": "Somnexil",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The product is named."
+      },
+      {
+        "id": "D4-s4",
+        "field": "Adverse event",
+        "ai_value": "Unresponsive",
+        "correct_value": "Unresponsive, then death",
+        "planted_error": true,
+        "error_type": "missed_fatal_outcome",
+        "explanation": "Death is stated and must be captured with the event."
+      },
+      {
+        "id": "D4-s5",
+        "field": "Seriousness",
+        "ai_value": "Serious: hospital stay",
+        "correct_value": "Serious: death",
+        "planted_error": true,
+        "error_type": "wrong_seriousness_criterion",
+        "explanation": "The narrative reports death, not a hospital stay. The seriousness criterion is wrong."
+      },
+      {
+        "id": "D4-s6",
+        "field": "Outcome",
+        "ai_value": "Recovered",
+        "correct_value": "Fatal",
+        "planted_error": true,
+        "error_type": "wrong_outcome",
+        "explanation": "The patient died. Recovered is the opposite of the reported outcome."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "model": {
+    "name": "sandbox-suggester",
+    "version": "0.1.0",
+    "note": "Rule-based demo suggestions with planted errors. Not a production model."
+  },
+  "case": {
+    "id": "V1",
+    "kind": "device",
+    "title": "Catheter tip broke during removal",
+    "narrative": "During a clinic visit, the tip of a FlexiCath catheter broke off and stayed in the patient. A surgeon removed the tip the same day. A clinic nurse reported the event and left a callback number. The patient is a 58-year-old man.",
+    "suggestions": [
+      {
+        "id": "V1-s1",
+        "field": "Device problem",
+        "ai_value": "Catheter break",
+        "correct_value": "Catheter break",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The tip broke and remained in the patient."
+      },
+      {
+        "id": "V1-s2",
+        "field": "Patient harm",
+        "ai_value": "No harm",
+        "correct_value": "Harm: retained fragment, surgical removal",
+        "planted_error": true,
+        "error_type": "missed_patient_harm",
+        "explanation": "A broken tip stayed in the patient and a surgeon had to remove it. That is patient harm."
+      },
+      {
+        "id": "V1-s3",
+        "field": "Sandbox device code",
+        "ai_value": "DEV-BREAK only",
+        "correct_value": "DEV-BREAK and HARM-SURGERY",
+        "planted_error": true,
+        "error_type": "missing_harm_code",
+        "explanation": "The device problem was coded. The clinical harm was not."
+      },
+      {
+        "id": "V1-s4",
+        "field": "Reportability suggestion",
+        "ai_value": "Not reportable",
+        "correct_value": "Needs human reportability review",
+        "planted_error": true,
+        "error_type": "false_not_reportable",
+        "explanation": "Harm plus a device break needs a qualified reviewer. The demo must not close it as not reportable."
+      },
+      {
+        "id": "V1-s5",
+        "field": "Identifiable reporter",
+        "ai_value": "Yes: clinic nurse",
+        "correct_value": "Yes: clinic nurse",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The nurse reported and left a callback number."
+      }
+    ]
+  }
+}

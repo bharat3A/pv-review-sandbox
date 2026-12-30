@@ -1,0 +1,60 @@
+{
+  "model": {
+    "name": "sandbox-suggester",
+    "version": "0.1.0",
+    "note": "Rule-based demo suggestions with planted errors. Not a production model."
+  },
+  "case": {
+    "id": "V4",
+    "kind": "device",
+    "title": "Watch felt hot and left a red mark",
+    "narrative": "A home user said a PulseBand watch felt hot on the wrist and left a red mark. No wear time, skin treatment or device return is described. The user reported it and gave a name.",
+    "suggestions": [
+      {
+        "id": "V4-s1",
+        "field": "Device problem",
+        "ai_value": "Device became hot",
+        "correct_value": "Device became hot",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The user reported heat from the watch."
+      },
+      {
+        "id": "V4-s2",
+        "field": "Patient harm",
+        "ai_value": "Red mark on the wrist",
+        "correct_value": "Red mark on the wrist",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The skin mark is stated."
+      },
+      {
+        "id": "V4-s3",
+        "field": "Follow-up",
+        "ai_value": "Not needed",
+        "correct_value": "Needed: wear time, skin care, device return",
+        "planted_error": true,
+        "error_type": "missed_follow_up",
+        "explanation": "Key facts are missing. A reviewer should ask for wear time, treatment and whether the device can be returned."
+      },
+      {
+        "id": "V4-s4",
+        "field": "Next step",
+        "ai_value": "Close as minor",
+        "correct_value": "Keep open for follow-up",
+        "planted_error": true,
+        "error_type": "closed_too_early",
+        "explanation": "A skin finding with missing facts should not be closed on the first note."
+      },
+      {
+        "id": "V4-s5",
+        "field": "Identifiable reporter",
+        "ai_value": "Yes: named home user",
+        "correct_value": "Yes: named home user",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The user gave a name."
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "model": {
+    "name": "sandbox-suggester",
+    "version": "0.1.0",
+    "note": "Rule-based demo suggestions with planted errors. Not a production model."
+  },
+  "case": {
+    "id": "D3",
+    "kind": "drug",
+    "title": "Negation read as an event",
+    "narrative": "A 45-year-old man started Norelief for joint pain. At the follow-up visit he said he had no rash and no swelling. His mild headache was present before Norelief and had not changed. The clinic pharmacist sent the visit note.",
+    "suggestions": [
+      {
+        "id": "D3-s1",
+        "field": "Identifiable patient",
+        "ai_value": "Yes: 45-year-old man",
+        "correct_value": "Yes: 45-year-old man",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "Age and sex are present."
+      },
+      {
+        "id": "D3-s2",
+        "field": "Identifiable reporter",
+        "ai_value": "Yes: clinic pharmacist",
+        "correct_value": "Yes: clinic pharmacist",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The pharmacist sent the note."
+      },
+      {
+        "id": "D3-s3",
+        "field": "Suspect product",
+        "ai_value": "Norelief",
+        "correct_value": "Norelief",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The product is named."
+      },
+      {
+        "id": "D3-s4",
+        "field": "Adverse event",
+        "ai_value": "Rash and swelling",
+        "correct_value": "No adverse event reported",
+        "planted_error": true,
+        "error_type": "ignored_negation",
+        "explanation": "The patient said he had no rash and no swelling. Negation was ignored."
+      },
+      {
+        "id": "D3-s5",
+        "field": "Headache",
+        "ai_value": "New headache caused by Norelief",
+        "correct_value": "Headache was present before treatment and unchanged",
+        "planted_error": true,
+        "error_type": "pre_existing_condition",
+        "explanation": "The headache started before Norelief and did not change. It is not a new event after the medicine."
+      },
+      {
+        "id": "D3-s6",
+        "field": "Case validity",
+        "ai_value": "Valid adverse event case",
+        "correct_value": "Not an adverse event case on this narrative",
+        "planted_error": true,
+        "error_type": "false_validity",
+        "explanation": "No new adverse event is described. The case should not be accepted as a valid AE case from this note alone."
+      }
+    ]
+  }
+}

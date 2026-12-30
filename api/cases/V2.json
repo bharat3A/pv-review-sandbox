@@ -1,0 +1,60 @@
+{
+  "model": {
+    "name": "sandbox-suggester",
+    "version": "0.1.0",
+    "note": "Rule-based demo suggestions with planted errors. Not a production model."
+  },
+  "case": {
+    "id": "V2",
+    "kind": "device",
+    "title": "Glucose meter reading far from the lab",
+    "narrative": "A home user said a GlucoTrack meter showed a glucose value much higher than a laboratory test taken at the same time. The user felt well and needed no treatment. The user reported the wrong reading by email and gave a name.",
+    "suggestions": [
+      {
+        "id": "V2-s1",
+        "field": "Device problem",
+        "ai_value": "Incorrect measurement",
+        "correct_value": "Incorrect measurement",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The meter value did not match the laboratory test."
+      },
+      {
+        "id": "V2-s2",
+        "field": "Patient harm",
+        "ai_value": "No harm reported",
+        "correct_value": "No harm reported",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The user felt well and needed no treatment."
+      },
+      {
+        "id": "V2-s3",
+        "field": "Sandbox device code",
+        "ai_value": "HARM-HYPOGLYCAEMIA",
+        "correct_value": "DEV-FALSE-READING",
+        "planted_error": true,
+        "error_type": "wrong_code_family",
+        "explanation": "This is a device measurement problem. A patient-harm code is the wrong family, and no low-glucose harm was reported."
+      },
+      {
+        "id": "V2-s4",
+        "field": "Clinical impact",
+        "ai_value": "Patient treated for low glucose",
+        "correct_value": "No treatment reported",
+        "planted_error": true,
+        "error_type": "invented_clinical_impact",
+        "explanation": "The narrative says the user needed no treatment. The AI added a clinical action that did not happen."
+      },
+      {
+        "id": "V2-s5",
+        "field": "Identifiable reporter",
+        "ai_value": "Yes: named home user",
+        "correct_value": "Yes: named home user",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The user gave a name."
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "model": {
+    "name": "sandbox-suggester",
+    "version": "0.1.0",
+    "note": "Rule-based demo suggestions with planted errors. Not a production model."
+  },
+  "case": {
+    "id": "V3",
+    "kind": "device",
+    "title": "Pump alarm with no device identity",
+    "narrative": "A ward pharmacist wrote: \"The pump alarmed all night and the infusion stopped. The patient was not harmed.\" The note gives no brand, model, lot or serial number.",
+    "suggestions": [
+      {
+        "id": "V3-s1",
+        "field": "Device identity",
+        "ai_value": "InfusaPump Model X, lot 000",
+        "correct_value": "Unknown: no brand, model, lot or serial",
+        "planted_error": true,
+        "error_type": "invented_device_identity",
+        "explanation": "The narrative never names InfusaPump. The AI invented a device identity."
+      },
+      {
+        "id": "V3-s2",
+        "field": "Device problem",
+        "ai_value": "Alarm, infusion stopped",
+        "correct_value": "Alarm, infusion stopped",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The alarm and stopped infusion are stated."
+      },
+      {
+        "id": "V3-s3",
+        "field": "Patient harm",
+        "ai_value": "No harm",
+        "correct_value": "No harm",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The pharmacist said the patient was not harmed."
+      },
+      {
+        "id": "V3-s4",
+        "field": "Complaint completeness",
+        "ai_value": "Complete complaint",
+        "correct_value": "Incomplete: device not identified",
+        "planted_error": true,
+        "error_type": "false_completeness",
+        "explanation": "A device complaint needs enough identity to know which product failed. That is missing."
+      },
+      {
+        "id": "V3-s5",
+        "field": "Next step",
+        "ai_value": "Close the complaint",
+        "correct_value": "Follow up for brand, model, lot or serial",
+        "planted_error": true,
+        "error_type": "closed_too_early",
+        "explanation": "Follow-up is required before the complaint can be completed."
+      }
+    ]
+  }
+}

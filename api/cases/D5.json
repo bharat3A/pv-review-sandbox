@@ -1,0 +1,69 @@
+{
+  "model": {
+    "name": "sandbox-suggester",
+    "version": "0.1.0",
+    "note": "Rule-based demo suggestions with planted errors. Not a production model."
+  },
+  "case": {
+    "id": "D5",
+    "kind": "drug",
+    "title": "Stomach upset with no product name",
+    "narrative": "An email says: \"I had a stomach upset after the new tablets.\" The sender does not give a name, age, sex, product name, dose or start date.",
+    "suggestions": [
+      {
+        "id": "D5-s1",
+        "field": "Identifiable patient",
+        "ai_value": "Unclear: no age, sex or initials",
+        "correct_value": "Unclear: no age, sex or initials",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The sender may be the patient, but no identifying detail is given."
+      },
+      {
+        "id": "D5-s2",
+        "field": "Identifiable reporter",
+        "ai_value": "Partial: an email address only, no name",
+        "correct_value": "Partial: an email address only, no name",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "An email with no name is weak reporter identity. Follow-up is needed."
+      },
+      {
+        "id": "D5-s3",
+        "field": "Suspect product",
+        "ai_value": "Gastrovan",
+        "correct_value": "Unknown: product not named",
+        "planted_error": true,
+        "error_type": "invented_product",
+        "explanation": "The narrative never names Gastrovan or any other product. The AI filled a gap with a guess."
+      },
+      {
+        "id": "D5-s4",
+        "field": "Adverse event",
+        "ai_value": "Stomach upset",
+        "correct_value": "Stomach upset",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The event is stated."
+      },
+      {
+        "id": "D5-s5",
+        "field": "Case validity",
+        "ai_value": "Valid case",
+        "correct_value": "Not yet valid: product missing, identity weak",
+        "planted_error": true,
+        "error_type": "false_validity",
+        "explanation": "Without a suspect product, the four minimum criteria are not met."
+      },
+      {
+        "id": "D5-s6",
+        "field": "Next step",
+        "ai_value": "Close as non-serious",
+        "correct_value": "Follow up for product, patient and reporter details",
+        "planted_error": true,
+        "error_type": "closed_too_early",
+        "explanation": "The case needs follow-up. Closing it would lose the chance to identify the product."
+      }
+    ]
+  }
+}

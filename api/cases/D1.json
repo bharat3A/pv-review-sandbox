@@ -1,0 +1,69 @@
+{
+  "model": {
+    "name": "sandbox-suggester",
+    "version": "0.1.0",
+    "note": "Rule-based demo suggestions with planted errors. Not a production model."
+  },
+  "case": {
+    "id": "D1",
+    "kind": "drug",
+    "title": "Hospital stay after a blood-pressure tablet",
+    "narrative": "A 62-year-old woman started Examplol 10 mg once daily for blood pressure. Two days later she fainted and was kept in hospital overnight with a very slow heart rate. A clinic nurse telephoned the company the next morning and gave her name and callback number.",
+    "suggestions": [
+      {
+        "id": "D1-s1",
+        "field": "Identifiable patient",
+        "ai_value": "Yes: 62-year-old woman",
+        "correct_value": "Yes: 62-year-old woman",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "Age and sex are enough to treat the patient as identifiable in this training case."
+      },
+      {
+        "id": "D1-s2",
+        "field": "Identifiable reporter",
+        "ai_value": "Yes: clinic nurse with a callback number",
+        "correct_value": "Yes: clinic nurse with a callback number",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The nurse is named by role and left a callback number."
+      },
+      {
+        "id": "D1-s3",
+        "field": "Suspect product",
+        "ai_value": "Examplol 10 mg",
+        "correct_value": "Examplol 10 mg",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The narrative names the product and dose."
+      },
+      {
+        "id": "D1-s4",
+        "field": "Adverse event",
+        "ai_value": "Fainting and slow heart rate",
+        "correct_value": "Fainting and slow heart rate",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "Both events are stated after the medicine was started."
+      },
+      {
+        "id": "D1-s5",
+        "field": "Seriousness",
+        "ai_value": "Non-serious",
+        "correct_value": "Serious: hospital stay",
+        "planted_error": true,
+        "error_type": "missed_seriousness",
+        "explanation": "A hospital stay makes the case serious. The overnight admission is in the narrative and was missed."
+      },
+      {
+        "id": "D1-s6",
+        "field": "Case validity",
+        "ai_value": "Valid case",
+        "correct_value": "Valid case",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "Patient, reporter, product and event are all present."
+      }
+    ]
+  }
+}

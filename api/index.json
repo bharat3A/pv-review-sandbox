@@ -1,0 +1,12 @@
+{
+  "name": "PV Review Sandbox static API",
+  "version": "0.1.0",
+  "note": "Static JSON files. No server and no authentication. Training demo only.",
+  "endpoints": {
+    "cases": "api/cases.json",
+    "case_by_id": "api/cases/{id}.json",
+    "answers": "data/answers.json",
+    "audit_schema": "data/audit-schema.json",
+    "sample_pack": "data/cases.json"
+  }
+}

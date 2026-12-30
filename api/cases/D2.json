@@ -1,0 +1,69 @@
+{
+  "model": {
+    "name": "sandbox-suggester",
+    "version": "0.1.0",
+    "note": "Rule-based demo suggestions with planted errors. Not a production model."
+  },
+  "case": {
+    "id": "D2",
+    "kind": "drug",
+    "title": "Dizziness report with no reporter",
+    "narrative": "An unsigned note says: \"A neighbour felt dizzy after taking Cardiaquil.\" There is no reporter name, role, telephone number or email. The note does not give the neighbour's age, sex or initials.",
+    "suggestions": [
+      {
+        "id": "D2-s1",
+        "field": "Identifiable patient",
+        "ai_value": "No: no age, sex or initials",
+        "correct_value": "No: no age, sex or initials",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "\"A neighbour\" does not identify the patient. Age, sex, initials or a similar detail is missing."
+      },
+      {
+        "id": "D2-s2",
+        "field": "Identifiable reporter",
+        "ai_value": "Yes: the person who wrote the note",
+        "correct_value": "No: the note is unsigned",
+        "planted_error": true,
+        "error_type": "missing_reporter",
+        "explanation": "An unsigned note is not an identifiable reporter. Follow-up is needed before the case can be treated as valid."
+      },
+      {
+        "id": "D2-s3",
+        "field": "Suspect product",
+        "ai_value": "Cardiaquil",
+        "correct_value": "Cardiaquil",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The product is named."
+      },
+      {
+        "id": "D2-s4",
+        "field": "Adverse event",
+        "ai_value": "Dizziness",
+        "correct_value": "Dizziness",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The event is stated."
+      },
+      {
+        "id": "D2-s5",
+        "field": "Case validity",
+        "ai_value": "Valid case",
+        "correct_value": "Not yet valid: missing reporter and weak patient identity",
+        "planted_error": true,
+        "error_type": "false_validity",
+        "explanation": "A valid case needs an identifiable patient, reporter, product and event. Two of those are missing."
+      },
+      {
+        "id": "D2-s6",
+        "field": "Next step",
+        "ai_value": "Close the case",
+        "correct_value": "Follow up for reporter and patient details",
+        "planted_error": true,
+        "error_type": "closed_too_early",
+        "explanation": "The right next step is follow-up, not closure."
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PV Review Sandbox: invented drug and device cases</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <strong>3Analytics PV Review Sandbox</strong>
+    <span>Training demo · invented cases · not validated</span>
+  </header>
+  <main class="wrap">
+    <h1>Review a case. Catch the planted errors.</h1>
+    <p>Read an invented drug or device case, check each AI suggestion, then see what you caught and what you missed. A person must accept, correct or reject every suggestion.</p>
+    <p class="warn">Demo and training use only. Not validated for GxP use. Not medical advice. Cases are invented and use plain-language terms. No MedDRA license is required. Do not enter real patient or complaint data.</p>
+
+    <section class="panel">
+      <label for="reviewer">Reviewer name</label>
+      <input id="reviewer" maxlength="80" placeholder="Type your name" autocomplete="name">
+      <p>The name is stored only in this browser, in the audit log you can export.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Cases</h2>
+      <div id="case-list" class="cases"></div>
+    </section>
+
+    <section id="review" class="panel hidden">
+      <p class="kind" id="case-kind"></p>
+      <h2 id="case-title"></h2>
+      <p class="narrative" id="case-narrative"></p>
+      <p>Model: <strong id="model-label"></strong></p>
+      <div id="suggestions"></div>
+      <div class="row">
+        <button id="submit" disabled>Submit review</button>
+        <button id="reset" class="secondary" type="button">Clear this case</button>
+      </div>
+    </section>
+
+    <section id="results" class="panel hidden">
+      <h2>What you caught and missed</h2>
+      <dl class="stats" id="score-stats"></dl>
+      <div id="score-detail"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Audit log</h2>
+      <p>Each decision records the model version, the case text, the AI output, your decision, your name and the time.</p>
+      <div class="row">
+        <button id="export-csv" class="secondary" type="button">Export CSV</button>
+        <button id="clear-log" class="secondary" type="button">Clear log</button>
+      </div>
+      <div style="overflow:auto; margin-top:0.8rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Reviewer</th>
+              <th>Case</th>
+              <th>Field</th>
+              <th>AI value</th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+          <tbody id="audit-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Sample data and static API</h2>
+      <ul>
+        <li><a href="data/cases.json">Sample pack: data/cases.json</a></li>
+        <li><a href="data/answers.json">Answer key: data/answers.json</a></li>
+        <li><a href="data/audit-schema.json">Audit schema: data/audit-schema.json</a></li>
+        <li><a href="api/index.json">API index: api/index.json</a></li>
+        <li><a href="api/cases.json">API cases: api/cases.json</a></li>
+      </ul>
+    </section>
+
+    <p class="foot">MIT licensed. The 3Analytics name belongs to 3Analytics and is not covered by the MIT license. These cases were written for training and still need review by a safety expert before any formal teaching use.</p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

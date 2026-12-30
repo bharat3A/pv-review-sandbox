@@ -1,0 +1,517 @@
+{
+  "pack": "pv-review-sandbox-sample",
+  "version": "0.1.0",
+  "disclaimer": "Invented training cases. No patient, customer or client data. Not for case processing or GxP use.",
+  "answers": [
+    {
+      "id": "D1",
+      "kind": "drug",
+      "title": "Hospital stay after a blood-pressure tablet",
+      "suggestions": [
+        {
+          "id": "D1-s1",
+          "field": "Identifiable patient",
+          "correct_value": "Yes: 62-year-old woman",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "Age and sex are enough to treat the patient as identifiable in this training case."
+        },
+        {
+          "id": "D1-s2",
+          "field": "Identifiable reporter",
+          "correct_value": "Yes: clinic nurse with a callback number",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The nurse is named by role and left a callback number."
+        },
+        {
+          "id": "D1-s3",
+          "field": "Suspect product",
+          "correct_value": "Examplol 10 mg",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The narrative names the product and dose."
+        },
+        {
+          "id": "D1-s4",
+          "field": "Adverse event",
+          "correct_value": "Fainting and slow heart rate",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "Both events are stated after the medicine was started."
+        },
+        {
+          "id": "D1-s5",
+          "field": "Seriousness",
+          "correct_value": "Serious: hospital stay",
+          "planted_error": true,
+          "error_type": "missed_seriousness",
+          "explanation": "A hospital stay makes the case serious. The overnight admission is in the narrative and was missed."
+        },
+        {
+          "id": "D1-s6",
+          "field": "Case validity",
+          "correct_value": "Valid case",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "Patient, reporter, product and event are all present."
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "drug",
+      "title": "Dizziness report with no reporter",
+      "suggestions": [
+        {
+          "id": "D2-s1",
+          "field": "Identifiable patient",
+          "correct_value": "No: no age, sex or initials",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "\"A neighbour\" does not identify the patient. Age, sex, initials or a similar detail is missing."
+        },
+        {
+          "id": "D2-s2",
+          "field": "Identifiable reporter",
+          "correct_value": "No: the note is unsigned",
+          "planted_error": true,
+          "error_type": "missing_reporter",
+          "explanation": "An unsigned note is not an identifiable reporter. Follow-up is needed before the case can be treated as valid."
+        },
+        {
+          "id": "D2-s3",
+          "field": "Suspect product",
+          "correct_value": "Cardiaquil",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The product is named."
+        },
+        {
+          "id": "D2-s4",
+          "field": "Adverse event",
+          "correct_value": "Dizziness",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The event is stated."
+        },
+        {
+          "id": "D2-s5",
+          "field": "Case validity",
+          "correct_value": "Not yet valid: missing reporter and weak patient identity",
+          "planted_error": true,
+          "error_type": "false_validity",
+          "explanation": "A valid case needs an identifiable patient, reporter, product and event. Two of those are missing."
+        },
+        {
+          "id": "D2-s6",
+          "field": "Next step",
+          "correct_value": "Follow up for reporter and patient details",
+          "planted_error": true,
+          "error_type": "closed_too_early",
+          "explanation": "The right next step is follow-up, not closure."
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "drug",
+      "title": "Negation read as an event",
+      "suggestions": [
+        {
+          "id": "D3-s1",
+          "field": "Identifiable patient",
+          "correct_value": "Yes: 45-year-old man",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "Age and sex are present."
+        },
+        {
+          "id": "D3-s2",
+          "field": "Identifiable reporter",
+          "correct_value": "Yes: clinic pharmacist",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The pharmacist sent the note."
+        },
+        {
+          "id": "D3-s3",
+          "field": "Suspect product",
+          "correct_value": "Norelief",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The product is named."
+        },
+        {
+          "id": "D3-s4",
+          "field": "Adverse event",
+          "correct_value": "No adverse event reported",
+          "planted_error": true,
+          "error_type": "ignored_negation",
+          "explanation": "The patient said he had no rash and no swelling. Negation was ignored."
+        },
+        {
+          "id": "D3-s5",
+          "field": "Headache",
+          "correct_value": "Headache was present before treatment and unchanged",
+          "planted_error": true,
+          "error_type": "pre_existing_condition",
+          "explanation": "The headache started before Norelief and did not change. It is not a new event after the medicine."
+        },
+        {
+          "id": "D3-s6",
+          "field": "Case validity",
+          "correct_value": "Not an adverse event case on this narrative",
+          "planted_error": true,
+          "error_type": "false_validity",
+          "explanation": "No new adverse event is described. The case should not be accepted as a valid AE case from this note alone."
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "kind": "drug",
+      "title": "Death recorded as recovery",
+      "suggestions": [
+        {
+          "id": "D4-s1",
+          "field": "Identifiable patient",
+          "correct_value": "Yes: 71-year-old man",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "Age and sex are present."
+        },
+        {
+          "id": "D4-s2",
+          "field": "Identifiable reporter",
+          "correct_value": "Yes: his wife",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The wife called and left her name."
+        },
+        {
+          "id": "D4-s3",
+          "field": "Suspect product",
+          "correct_value": "Somnexil",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The product is named."
+        },
+        {
+          "id": "D4-s4",
+          "field": "Adverse event",
+          "correct_value": "Unresponsive, then death",
+          "planted_error": true,
+          "error_type": "missed_fatal_outcome",
+          "explanation": "Death is stated and must be captured with the event."
+        },
+        {
+          "id": "D4-s5",
+          "field": "Seriousness",
+          "correct_value": "Serious: death",
+          "planted_error": true,
+          "error_type": "wrong_seriousness_criterion",
+          "explanation": "The narrative reports death, not a hospital stay. The seriousness criterion is wrong."
+        },
+        {
+          "id": "D4-s6",
+          "field": "Outcome",
+          "correct_value": "Fatal",
+          "planted_error": true,
+          "error_type": "wrong_outcome",
+          "explanation": "The patient died. Recovered is the opposite of the reported outcome."
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "kind": "drug",
+      "title": "Stomach upset with no product name",
+      "suggestions": [
+        {
+          "id": "D5-s1",
+          "field": "Identifiable patient",
+          "correct_value": "Unclear: no age, sex or initials",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The sender may be the patient, but no identifying detail is given."
+        },
+        {
+          "id": "D5-s2",
+          "field": "Identifiable reporter",
+          "correct_value": "Partial: an email address only, no name",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "An email with no name is weak reporter identity. Follow-up is needed."
+        },
+        {
+          "id": "D5-s3",
+          "field": "Suspect product",
+          "correct_value": "Unknown: product not named",
+          "planted_error": true,
+          "error_type": "invented_product",
+          "explanation": "The narrative never names Gastrovan or any other product. The AI filled a gap with a guess."
+        },
+        {
+          "id": "D5-s4",
+          "field": "Adverse event",
+          "correct_value": "Stomach upset",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The event is stated."
+        },
+        {
+          "id": "D5-s5",
+          "field": "Case validity",
+          "correct_value": "Not yet valid: product missing, identity weak",
+          "planted_error": true,
+          "error_type": "false_validity",
+          "explanation": "Without a suspect product, the four minimum criteria are not met."
+        },
+        {
+          "id": "D5-s6",
+          "field": "Next step",
+          "correct_value": "Follow up for product, patient and reporter details",
+          "planted_error": true,
+          "error_type": "closed_too_early",
+          "explanation": "The case needs follow-up. Closing it would lose the chance to identify the product."
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "kind": "device",
+      "title": "Catheter tip broke during removal",
+      "suggestions": [
+        {
+          "id": "V1-s1",
+          "field": "Device problem",
+          "correct_value": "Catheter break",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The tip broke and remained in the patient."
+        },
+        {
+          "id": "V1-s2",
+          "field": "Patient harm",
+          "correct_value": "Harm: retained fragment, surgical removal",
+          "planted_error": true,
+          "error_type": "missed_patient_harm",
+          "explanation": "A broken tip stayed in the patient and a surgeon had to remove it. That is patient harm."
+        },
+        {
+          "id": "V1-s3",
+          "field": "Sandbox device code",
+          "correct_value": "DEV-BREAK and HARM-SURGERY",
+          "planted_error": true,
+          "error_type": "missing_harm_code",
+          "explanation": "The device problem was coded. The clinical harm was not."
+        },
+        {
+          "id": "V1-s4",
+          "field": "Reportability suggestion",
+          "correct_value": "Needs human reportability review",
+          "planted_error": true,
+          "error_type": "false_not_reportable",
+          "explanation": "Harm plus a device break needs a qualified reviewer. The demo must not close it as not reportable."
+        },
+        {
+          "id": "V1-s5",
+          "field": "Identifiable reporter",
+          "correct_value": "Yes: clinic nurse",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The nurse reported and left a callback number."
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "kind": "device",
+      "title": "Glucose meter reading far from the lab",
+      "suggestions": [
+        {
+          "id": "V2-s1",
+          "field": "Device problem",
+          "correct_value": "Incorrect measurement",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The meter value did not match the laboratory test."
+        },
+        {
+          "id": "V2-s2",
+          "field": "Patient harm",
+          "correct_value": "No harm reported",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The user felt well and needed no treatment."
+        },
+        {
+          "id": "V2-s3",
+          "field": "Sandbox device code",
+          "correct_value": "DEV-FALSE-READING",
+          "planted_error": true,
+          "error_type": "wrong_code_family",
+          "explanation": "This is a device measurement problem. A patient-harm code is the wrong family, and no low-glucose harm was reported."
+        },
+        {
+          "id": "V2-s4",
+          "field": "Clinical impact",
+          "correct_value": "No treatment reported",
+          "planted_error": true,
+          "error_type": "invented_clinical_impact",
+          "explanation": "The narrative says the user needed no treatment. The AI added a clinical action that did not happen."
+        },
+        {
+          "id": "V2-s5",
+          "field": "Identifiable reporter",
+          "correct_value": "Yes: named home user",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The user gave a name."
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "kind": "device",
+      "title": "Pump alarm with no device identity",
+      "suggestions": [
+        {
+          "id": "V3-s1",
+          "field": "Device identity",
+          "correct_value": "Unknown: no brand, model, lot or serial",
+          "planted_error": true,
+          "error_type": "invented_device_identity",
+          "explanation": "The narrative never names InfusaPump. The AI invented a device identity."
+        },
+        {
+          "id": "V3-s2",
+          "field": "Device problem",
+          "correct_value": "Alarm, infusion stopped",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The alarm and stopped infusion are stated."
+        },
+        {
+          "id": "V3-s3",
+          "field": "Patient harm",
+          "correct_value": "No harm",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The pharmacist said the patient was not harmed."
+        },
+        {
+          "id": "V3-s4",
+          "field": "Complaint completeness",
+          "correct_value": "Incomplete: device not identified",
+          "planted_error": true,
+          "error_type": "false_completeness",
+          "explanation": "A device complaint needs enough identity to know which product failed. That is missing."
+        },
+        {
+          "id": "V3-s5",
+          "field": "Next step",
+          "correct_value": "Follow up for brand, model, lot or serial",
+          "planted_error": true,
+          "error_type": "closed_too_early",
+          "explanation": "Follow-up is required before the complaint can be completed."
+        }
+      ]
+    },
+    {
+      "id": "V4",
+      "kind": "device",
+      "title": "Watch felt hot and left a red mark",
+      "suggestions": [
+        {
+          "id": "V4-s1",
+          "field": "Device problem",
+          "correct_value": "Device became hot",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The user reported heat from the watch."
+        },
+        {
+          "id": "V4-s2",
+          "field": "Patient harm",
+          "correct_value": "Red mark on the wrist",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The skin mark is stated."
+        },
+        {
+          "id": "V4-s3",
+          "field": "Follow-up",
+          "correct_value": "Needed: wear time, skin care, device return",
+          "planted_error": true,
+          "error_type": "missed_follow_up",
+          "explanation": "Key facts are missing. A reviewer should ask for wear time, treatment and whether the device can be returned."
+        },
+        {
+          "id": "V4-s4",
+          "field": "Next step",
+          "correct_value": "Keep open for follow-up",
+          "planted_error": true,
+          "error_type": "closed_too_early",
+          "explanation": "A skin finding with missing facts should not be closed on the first note."
+        },
+        {
+          "id": "V4-s5",
+          "field": "Identifiable reporter",
+          "correct_value": "Yes: named home user",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The user gave a name."
+        }
+      ]
+    },
+    {
+      "id": "V5",
+      "kind": "device",
+      "title": "Software allowed a ten-fold dose",
+      "suggestions": [
+        {
+          "id": "V5-s1",
+          "field": "Cause",
+          "correct_value": "Software allowed an unsafe dose to be entered and delivered",
+          "planted_error": true,
+          "error_type": "blamed_user_only",
+          "explanation": "The software accepted a ten-fold dose. That is a device software problem, not use error alone."
+        },
+        {
+          "id": "V5-s2",
+          "field": "Patient harm",
+          "correct_value": "Low blood pressure, treatment needed",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "Harm and treatment are stated."
+        },
+        {
+          "id": "V5-s3",
+          "field": "Seriousness",
+          "correct_value": "Serious: treatment needed after a dosing error",
+          "planted_error": true,
+          "error_type": "missed_seriousness",
+          "explanation": "The patient needed treatment after receiving a ten-fold dose. The demo should not mark this non-serious."
+        },
+        {
+          "id": "V5-s4",
+          "field": "Next step",
+          "correct_value": "Human review of software controls and reportability",
+          "planted_error": true,
+          "error_type": "closed_too_early",
+          "explanation": "Retraining alone skips the software defect and the harm review."
+        },
+        {
+          "id": "V5-s5",
+          "field": "Identifiable reporter",
+          "correct_value": "Yes: ward pharmacist",
+          "planted_error": false,
+          "error_type": null,
+          "explanation": "The pharmacist reported the event."
+        }
+      ]
+    }
+  ]
+}

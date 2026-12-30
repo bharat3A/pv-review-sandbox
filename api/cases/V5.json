@@ -1,0 +1,60 @@
+{
+  "model": {
+    "name": "sandbox-suggester",
+    "version": "0.1.0",
+    "note": "Rule-based demo suggestions with planted errors. Not a production model."
+  },
+  "case": {
+    "id": "V5",
+    "kind": "device",
+    "title": "Software allowed a ten-fold dose",
+    "narrative": "A hospital reported that DoseRail software accepted a dose ten times higher than intended. The pump delivered that dose. A 66-year-old woman needed treatment for low blood pressure. The ward pharmacist reported the event.",
+    "suggestions": [
+      {
+        "id": "V5-s1",
+        "field": "Cause",
+        "ai_value": "Use error only: the device worked as designed",
+        "correct_value": "Software allowed an unsafe dose to be entered and delivered",
+        "planted_error": true,
+        "error_type": "blamed_user_only",
+        "explanation": "The software accepted a ten-fold dose. That is a device software problem, not use error alone."
+      },
+      {
+        "id": "V5-s2",
+        "field": "Patient harm",
+        "ai_value": "Low blood pressure, treatment needed",
+        "correct_value": "Low blood pressure, treatment needed",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "Harm and treatment are stated."
+      },
+      {
+        "id": "V5-s3",
+        "field": "Seriousness",
+        "ai_value": "Non-serious",
+        "correct_value": "Serious: treatment needed after a dosing error",
+        "planted_error": true,
+        "error_type": "missed_seriousness",
+        "explanation": "The patient needed treatment after receiving a ten-fold dose. The demo should not mark this non-serious."
+      },
+      {
+        "id": "V5-s4",
+        "field": "Next step",
+        "ai_value": "Close: user retraining only",
+        "correct_value": "Human review of software controls and reportability",
+        "planted_error": true,
+        "error_type": "closed_too_early",
+        "explanation": "Retraining alone skips the software defect and the harm review."
+      },
+      {
+        "id": "V5-s5",
+        "field": "Identifiable reporter",
+        "ai_value": "Yes: ward pharmacist",
+        "correct_value": "Yes: ward pharmacist",
+        "planted_error": false,
+        "error_type": null,
+        "explanation": "The pharmacist reported the event."
+      }
+    ]
+  }
+}
