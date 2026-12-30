@@ -3,85 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PV Review Sandbox: invented drug and device cases</title>
+  <title>PV Review Sandbox · 3Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="top">
-    <strong>3Analytics PV Review Sandbox</strong>
-    <span>Training demo · invented cases · not validated</span>
-  </header>
-  <main class="wrap">
-    <h1>Review a case. Catch the planted errors.</h1>
-    <p>Read an invented drug or device case, check each AI suggestion, then see what you caught and what you missed. A person must accept, correct or reject every suggestion.</p>
-    <p class="warn">Demo and training use only. Not validated for GxP use. Not medical advice. Cases are invented and use plain-language terms. No MedDRA license is required. Do not enter real patient or complaint data.</p>
+  <div class="page">
+    <header class="top">
+      <img src="assets/logo-dark.png" alt="3Analytics — Saving Lives" width="391" height="93">
+      <a class="demo-link" href="mailto:contact@3Analytics.com">Book a demo <span aria-hidden="true">↗</span></a>
+    </header>
 
-    <section class="panel">
-      <label for="reviewer">Reviewer name</label>
-      <input id="reviewer" maxlength="80" placeholder="Type your name" autocomplete="name">
-      <p>The name is stored only in this browser, in the audit log you can export.</p>
-    </section>
+    <main>
+      <section class="hero">
+        <p class="label">3A / PV review sandbox</p>
+        <h1>Review a case.<br>Catch the planted errors.</h1>
+        <p class="lead">Choose an invented drug or device case. Check each AI suggestion. A person must accept, correct or reject every one.</p>
+        <p class="note">Training demo only. Not validated for GxP use. Not medical advice. No real patient data. No MedDRA license required.</p>
+      </section>
 
-    <section class="panel">
-      <h2>Cases</h2>
-      <div id="case-list" class="cases"></div>
-    </section>
+      <section class="workspace">
+        <aside class="rail">
+          <p class="label">Reviewer</p>
+          <label class="sr-only" for="reviewer">Reviewer name</label>
+          <input id="reviewer" maxlength="80" placeholder="Type your name" autocomplete="name">
+          <p class="hint">Stored only in this browser, with the audit log.</p>
 
-    <section id="review" class="panel hidden">
-      <p class="kind" id="case-kind"></p>
-      <h2 id="case-title"></h2>
-      <p class="narrative" id="case-narrative"></p>
-      <p>Model: <strong id="model-label"></strong></p>
-      <div id="suggestions"></div>
-      <div class="row">
-        <button id="submit" disabled>Submit review</button>
-        <button id="reset" class="secondary" type="button">Clear this case</button>
-      </div>
-    </section>
+          <div class="rail-head">
+            <p class="label">Cases</p>
+            <div class="filters" role="tablist" aria-label="Case type">
+              <button type="button" class="filter active" data-filter="all">All</button>
+              <button type="button" class="filter" data-filter="drug">Drug</button>
+              <button type="button" class="filter" data-filter="device">Device</button>
+            </div>
+          </div>
+          <div id="case-list" class="cases"></div>
+        </aside>
 
-    <section id="results" class="panel hidden">
-      <h2>What you caught and missed</h2>
-      <dl class="stats" id="score-stats"></dl>
-      <div id="score-detail"></div>
-    </section>
+        <section class="stage">
+          <div id="empty-stage" class="empty">
+            <p class="label">In focus / Case</p>
+            <p class="empty-title">Choose a case to begin</p>
+            <p>Ten invented cases. Five drug, five device. Each has a known answer and planted mistakes.</p>
+          </div>
 
-    <section class="panel">
-      <h2>Audit log</h2>
-      <p>Each decision records the model version, the case text, the AI output, your decision, your name and the time.</p>
-      <div class="row">
-        <button id="export-csv" class="secondary" type="button">Export CSV</button>
-        <button id="clear-log" class="secondary" type="button">Clear log</button>
-      </div>
-      <div style="overflow:auto; margin-top:0.8rem;">
-        <table>
-          <thead>
-            <tr>
-              <th>Time</th>
-              <th>Reviewer</th>
-              <th>Case</th>
-              <th>Field</th>
-              <th>AI value</th>
-              <th>Decision</th>
-            </tr>
-          </thead>
-          <tbody id="audit-body"></tbody>
-        </table>
-      </div>
-    </section>
+          <section id="review" class="hidden">
+            <p class="label" id="case-kind"></p>
+            <h2 id="case-title"></h2>
+            <p class="narrative" id="case-narrative"></p>
+            <p class="model">Model <strong id="model-label"></strong></p>
+            <div id="suggestions"></div>
+            <div class="row">
+              <button id="submit" disabled>Submit review</button>
+              <button id="reset" class="secondary" type="button">Clear this case</button>
+            </div>
+          </section>
 
-    <section class="panel">
-      <h2>Sample data and static API</h2>
-      <ul>
-        <li><a href="data/cases.json">Sample pack: data/cases.json</a></li>
-        <li><a href="data/answers.json">Answer key: data/answers.json</a></li>
-        <li><a href="data/audit-schema.json">Audit schema: data/audit-schema.json</a></li>
-        <li><a href="api/index.json">API index: api/index.json</a></li>
-        <li><a href="api/cases.json">API cases: api/cases.json</a></li>
-      </ul>
-    </section>
+          <section id="results" class="hidden">
+            <p class="label">In focus / Score</p>
+            <h2>What you caught and missed</h2>
+            <dl class="stats" id="score-stats"></dl>
+            <div id="score-detail"></div>
+          </section>
+        </section>
+      </section>
 
-    <p class="foot">MIT licensed. The 3Analytics name belongs to 3Analytics and is not covered by the MIT license. These cases were written for training and still need review by a safety expert before any formal teaching use.</p>
-  </main>
+      <section class="panel">
+        <p class="label">Traceability</p>
+        <h2>Audit log</h2>
+        <p class="lead tight">Each decision records the model version, the case text, the AI output, your decision, your name and the time.</p>
+        <div class="row">
+          <button id="export-csv" class="secondary" type="button">Export CSV</button>
+          <button id="clear-log" class="secondary" type="button">Clear log</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Reviewer</th>
+                <th>Case</th>
+                <th>Field</th>
+                <th>AI value</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="audit-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <p class="label">Open data</p>
+        <h2>Sample pack and static API</h2>
+        <div class="links">
+          <a href="data/cases.json">Sample cases <span>↗</span></a>
+          <a href="data/answers.json">Answer key <span>↗</span></a>
+          <a href="data/audit-schema.json">Audit schema <span>↗</span></a>
+          <a href="api/index.json">API index <span>↗</span></a>
+          <a href="api/cases.json">API cases <span>↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Training demo · People decide</p>
+      <p>MIT licensed. The 3Analytics name belongs to 3Analytics. Cases still need a safety expert review before formal teaching use.</p>
+    </footer>
+  </div>
   <script type="module" src="app.js"></script>
 </body>
 </html>

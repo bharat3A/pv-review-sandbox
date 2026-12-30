@@ -4,6 +4,7 @@ const state = {
   pack: null,
   current: null,
   decisions: {},
+  filter: "all",
   audit: loadAudit(),
 };
 
@@ -24,6 +25,8 @@ const els = {
   auditBody: document.getElementById("audit-body"),
   exportCsv: document.getElementById("export-csv"),
   clearLog: document.getElementById("clear-log"),
+  empty: document.getElementById("empty-stage"),
+  filters: document.querySelectorAll(".filter"),
 };
 
 function loadAudit() {
@@ -45,10 +48,15 @@ function reviewerName() {
 function renderCases() {
   els.caseList.innerHTML = "";
   for (const item of state.pack.cases) {
+    if (state.filter !== "all" && item.kind !== state.filter) continue;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "case-btn" + (state.current?.id === item.id ? " active" : "");
-    button.innerHTML = `<span class="kind">${item.kind} · ${item.id}</span><br>${item.title}`;
+    button.innerHTML = `
+      <span class="case-icon">${item.id}</span>
+      <span class="case-copy"><strong>${item.title}</strong><span>${item.kind} case</span></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    `;
     button.addEventListener("click", () => openCase(item.id));
     els.caseList.appendChild(button);
   }
@@ -57,6 +65,7 @@ function renderCases() {
 function openCase(id) {
   state.current = state.pack.cases.find((item) => item.id === id);
   state.decisions = {};
+  els.empty.classList.add("hidden");
   els.review.classList.remove("hidden");
   els.results.classList.add("hidden");
   els.kind.textContent = `${state.current.kind} case ${state.current.id}`;
@@ -226,6 +235,13 @@ els.clearLog.addEventListener("click", () => {
   state.audit = [];
   saveAudit();
   renderAudit();
+});
+els.filters.forEach((button) => {
+  button.addEventListener("click", () => {
+    state.filter = button.dataset.filter;
+    els.filters.forEach((item) => item.classList.toggle("active", item === button));
+    renderCases();
+  });
 });
 
 const response = await fetch("data/cases.json");
