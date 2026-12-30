@@ -7,112 +7,143 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
-  <div class="page">
+  <div class="app">
     <header class="top">
-      <img src="assets/logo-dark.png" alt="3Analytics — Saving Lives" width="391" height="93">
-      <a class="demo-link" href="mailto:contact@3Analytics.com">Book a demo <span aria-hidden="true">↗</span></a>
+      <div class="brand">
+        <img src="assets/logo-dark.png" alt="3Analytics — Saving Lives" width="391" height="93">
+        <p class="brand-name">PV Review Sandbox</p>
+      </div>
+      <div class="top-tools">
+        <label class="reviewer-chip" for="reviewer">
+          <span>Reviewer</span>
+          <input id="reviewer" maxlength="80" placeholder="Your name" autocomplete="name">
+        </label>
+        <button id="open-log" class="text-btn" type="button">Log</button>
+        <a class="demo-link" href="mailto:contact@3Analytics.com">Book a demo <span aria-hidden="true">↗</span></a>
+      </div>
     </header>
 
     <main>
-      <section class="hero">
-        <p class="label">3A / PV review sandbox</p>
-        <h1>Review a case.<br>Catch the planted errors.</h1>
-        <p class="lead">Choose an invented drug or device case. Check each AI suggestion. A person must accept, correct or reject every one.</p>
-        <p class="note">Training demo only. Not validated for GxP use. Not medical advice. No real patient data. No MedDRA license required.</p>
+      <section id="pick" class="view">
+        <div class="pick-head">
+          <div>
+            <p class="label">3A / Case quiz</p>
+            <h1>Pick a case. Check each suggestion.</h1>
+            <p class="lead">Ten invented cases. One question at a time. Accept, correct or reject what the model suggested.</p>
+          </div>
+          <p class="session-tally" id="session-tally">0 of 10 reviewed</p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Case type">
+          <button type="button" class="filter active" data-filter="all">All</button>
+          <button type="button" class="filter" data-filter="drug">Drug</button>
+          <button type="button" class="filter" data-filter="device">Device</button>
+        </div>
+        <div id="case-list" class="case-grid"></div>
       </section>
 
-      <section class="workspace">
-        <aside class="rail">
-          <p class="label">Reviewer</p>
-          <label class="sr-only" for="reviewer">Reviewer name</label>
-          <input id="reviewer" maxlength="80" placeholder="Type your name" autocomplete="name">
-          <p class="hint">Stored only in this browser, with the audit log.</p>
+      <section id="quiz" class="view hidden">
+        <div class="quiz-bar">
+          <button id="back-cases" class="text-btn" type="button">← Cases</button>
+          <p class="quiz-meta"><span id="quiz-case"></span> · <span id="quiz-progress-label"></span></p>
+          <p class="quiz-keys">Keys: A accept · C correct · R reject</p>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress">
+          <span id="progress-fill"></span>
+        </div>
+        <div class="dots" id="question-dots" aria-label="Questions"></div>
 
-          <div class="rail-head">
-            <p class="label">Cases</p>
-            <div class="filters" role="tablist" aria-label="Case type">
-              <button type="button" class="filter active" data-filter="all">All</button>
-              <button type="button" class="filter" data-filter="drug">Drug</button>
-              <button type="button" class="filter" data-filter="device">Device</button>
-            </div>
-          </div>
-          <div id="case-list" class="cases"></div>
-        </aside>
-
-        <section class="stage">
-          <div id="empty-stage" class="empty">
-            <p class="label">In focus / Case</p>
-            <p class="empty-title">Choose a case to begin</p>
-            <p>Ten invented cases. Five drug, five device. Each has a known answer and planted mistakes.</p>
-          </div>
-
-          <section id="review" class="hidden">
+        <div class="quiz-layout">
+          <article class="case-card">
             <p class="label" id="case-kind"></p>
             <h2 id="case-title"></h2>
             <p class="narrative" id="case-narrative"></p>
             <p class="model">Model <strong id="model-label"></strong></p>
-            <div id="suggestions"></div>
-            <div class="row">
-              <button id="submit" disabled>Submit review</button>
-              <button id="reset" class="secondary" type="button">Clear this case</button>
+          </article>
+
+          <article class="question-card">
+            <p class="label" id="question-kicker">Question</p>
+            <h2 id="question-field"></h2>
+            <p class="prompt">The model suggested</p>
+            <p class="ai-value" id="question-ai"></p>
+            <p class="prompt">Is this right?</p>
+            <div class="choices" role="group" aria-label="Your decision">
+              <button type="button" data-action="accept"><kbd>A</kbd> Accept</button>
+              <button type="button" data-action="correct"><kbd>C</kbd> Correct</button>
+              <button type="button" data-action="reject"><kbd>R</kbd> Reject</button>
             </div>
-          </section>
-
-          <section id="results" class="hidden">
-            <p class="label">In focus / Score</p>
-            <h2>What you caught and missed</h2>
-            <dl class="stats" id="score-stats"></dl>
-            <div id="score-detail"></div>
-          </section>
-        </section>
-      </section>
-
-      <section class="panel">
-        <p class="label">Traceability</p>
-        <h2>Audit log</h2>
-        <p class="lead tight">Each decision records the model version, the case text, the AI output, your decision, your name and the time.</p>
-        <div class="row">
-          <button id="export-csv" class="secondary" type="button">Export CSV</button>
-          <button id="clear-log" class="secondary" type="button">Clear log</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Time</th>
-                <th>Reviewer</th>
-                <th>Case</th>
-                <th>Field</th>
-                <th>AI value</th>
-                <th>Decision</th>
-              </tr>
-            </thead>
-            <tbody id="audit-body"></tbody>
-          </table>
+            <div id="correct-box" class="correct-box hidden">
+              <label for="correct-value">Your corrected value</label>
+              <input id="correct-value" type="text" maxlength="200" placeholder="Type the right value">
+            </div>
+            <div class="quiz-nav">
+              <button id="prev-q" class="secondary" type="button">Back</button>
+              <button id="next-q" type="button">Next</button>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="panel">
-        <p class="label">Open data</p>
-        <h2>Sample pack and static API</h2>
-        <div class="links">
-          <a href="data/cases.json">Sample cases <span>↗</span></a>
-          <a href="data/answers.json">Answer key <span>↗</span></a>
-          <a href="data/audit-schema.json">Audit schema <span>↗</span></a>
-          <a href="api/index.json">API index <span>↗</span></a>
-          <a href="api/cases.json">API cases <span>↗</span></a>
+      <section id="score" class="view hidden">
+        <div class="quiz-bar">
+          <button id="score-cases" class="text-btn" type="button">← Cases</button>
+          <p class="quiz-meta" id="score-case"></p>
+        </div>
+        <p class="label">Score</p>
+        <h2>What you caught and missed</h2>
+        <dl class="stats" id="score-stats"></dl>
+        <div id="score-detail" class="score-list"></div>
+        <div class="quiz-nav">
+          <button id="retry-case" class="secondary" type="button">Try this case again</button>
+          <button id="next-case" type="button">Next case</button>
         </div>
       </section>
     </main>
 
     <footer class="foot">
-      <p>Training demo · People decide</p>
-      <p>MIT licensed. The 3Analytics name belongs to 3Analytics. Cases still need a safety expert review before formal teaching use.</p>
+      <p>Training demo. Not validated for GxP use. Not medical advice. No real patient data.</p>
+      <p>
+        <a href="data/cases.json">Cases</a>
+        <a href="data/answers.json">Answers</a>
+        <a href="api/index.json">API</a>
+        · MIT
+      </p>
     </footer>
   </div>
-  <script type="module" src="app.js?v=2"></script>
+
+  <aside id="log-drawer" class="drawer hidden" aria-labelledby="log-title">
+    <div class="drawer-head">
+      <div>
+        <p class="label">Traceability</p>
+        <h2 id="log-title">Audit log</h2>
+      </div>
+      <button id="close-log" class="text-btn" type="button">Close</button>
+    </div>
+    <p class="lead tight">Each decision stores the model, case text, AI output, your choice, your name and the time. It stays in this browser.</p>
+    <div class="row">
+      <button id="export-csv" class="secondary" type="button">Export CSV</button>
+      <button id="clear-log" class="secondary" type="button">Clear log</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Reviewer</th>
+            <th>Case</th>
+            <th>Field</th>
+            <th>AI value</th>
+            <th>Decision</th>
+          </tr>
+        </thead>
+        <tbody id="audit-body"></tbody>
+      </table>
+    </div>
+  </aside>
+  <div id="log-backdrop" class="backdrop hidden"></div>
+
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>

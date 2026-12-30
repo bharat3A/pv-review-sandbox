@@ -15,10 +15,10 @@ python3 -m http.server 4173
 Then visit `http://127.0.0.1:4173`.
 
 1. Type a reviewer name.
-2. Open a case.
-3. Accept, correct or reject every AI suggestion.
-4. Submit. The page shows errors caught, errors missed, false alarms, and the reason for each.
-5. Export the audit log as CSV.
+2. Pick a case.
+3. Answer one AI suggestion at a time: accept, correct or reject.
+4. See the score: errors caught, errors missed, false alarms, and the reason for each.
+5. Open Log to export the audit trail as CSV.
 
 ## Sample pack
 
