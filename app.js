@@ -1,4 +1,4 @@
-import { scoreCase, auditToCsv } from "./score.js";
+import { scoreCase, auditToCsv } from "./score.js?v=2";
 
 const state = {
   pack: null,
@@ -244,7 +244,7 @@ els.filters.forEach((button) => {
   });
 });
 
-const response = await fetch("data/cases.json");
+const response = await fetch("data/cases.json?v=2");
 state.pack = await response.json();
 renderCases();
 renderAudit();
